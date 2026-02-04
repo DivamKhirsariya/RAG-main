@@ -1,0 +1,6 @@
+/.env
+/figures
+/indexed_files.json
+/qdrant_storage
+/rag.log
+/venv
