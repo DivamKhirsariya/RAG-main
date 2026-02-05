@@ -1,7 +1,7 @@
 import json
 import hashlib
-from logging import log
 from pathlib import Path
+from src.config import INDEX_FILE
 from src.logger import logger
 
 
@@ -16,10 +16,9 @@ def hash_file(file_path: Path) -> str:
 
 def load_indexed_files() -> dict:
     """Load the index of previously processed files."""
-    index_file = Path("indexed_files.json")
-    if index_file.exists():
+    if INDEX_FILE.exists():
         try:
-            with open(index_file, "r") as f:
+            with open(INDEX_FILE, "r", encoding="utf-8") as f:
                 return json.load(f)
         except Exception as e:
             logger.warning(f"Could not load indexed_files.json: {e}")
@@ -29,5 +28,5 @@ def load_indexed_files() -> dict:
 
 def save_indexed_files(indexed: dict) -> None:
     """Save the index of processed files."""
-    with open("indexed_files.json", "w") as f:
+    with open(INDEX_FILE, "w", encoding="utf-8") as f:
         json.dump(indexed, f, indent=2)

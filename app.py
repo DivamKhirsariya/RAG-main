@@ -1,5 +1,3 @@
-# app.py
-
 import streamlit as st
 from src.search import RAGSearch
 from src.logger import logger
@@ -7,7 +5,7 @@ from src.logger import logger
 st.set_page_config(page_title="RAG", layout="centered")
 st.title("📚 RAG Question Answering")
 
-@st.cache_resource
+@st.cache_resource#Create this object once and reuse it
 def load_rag():
     logger.info("Initializing RAGSearch for Streamlit")
     return RAGSearch()

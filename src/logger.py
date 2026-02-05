@@ -1,5 +1,7 @@
 import logging
 import sys
+from src.config import LOG_FILE
+
 
 def setup_logger():
     logger = logging.getLogger("RAG")
@@ -21,10 +23,10 @@ def setup_logger():
     logger.addHandler(console_handler)
 
     # File handler
-    file_handler = logging.FileHandler(#Writes logs to a file
-        filename="rag.log",
-        mode="a",#append mode
-        encoding="utf-8"
+    file_handler = logging.FileHandler(
+        filename=str(LOG_FILE),
+        mode="a",
+        encoding="utf-8",
     )
     file_handler.setLevel(logging.INFO)
     file_handler.setFormatter(formatter)

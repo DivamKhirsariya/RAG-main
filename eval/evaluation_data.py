@@ -14,4 +14,32 @@ EVAL_DATA = [
             "data/pdf_files/Hypertension.pdf"
         ]
     },
+    {
+        "question": "What is Cancer?",
+        "ground_truth_answer": (
+            "Cancer is the uncontrolled growth of abnormal cells anywhere in the body. These abnormal cells are termed cancer cells, malignant cells, or tumor cells."
+        ),
+        "relevant_sources": [
+            "data/pdf_files/Cancernotes1.pdf"
+        ]
+    },
+    {
+        "question": "What are cancer symptoms and signs?",
+        "ground_truth_answer": (
+            """Symptoms and signs of cancer depend on the type of cancer, where it is located, and/or where the cancer cells have spread. For example, breast cancer may present as a lump in the breast or as nipple discharge while metastatic breast cancer may present with symptoms of pain (if spread to bones), extreme fatigue (lungs), or seizures (brain). A few patients show no signs or symptoms until the cancer is far advanced"""
+        ),
+        "relevant_sources": [
+            "data/pdf_files/Cancernotes1.pdf"
+        ]
+    },
+    {
+        "question": "What are the causes of obesity?",
+        "ground_truth_answer": (
+            "Main causes of obesity are wrong choices of food (with high sugar & fat and/or fast food), excessive eating and lack of physical activity (sedentary life)"
+        ),
+        "relevant_sources": [
+            "data/pdf_files/Obesity.pdf"
+        ]
+    }
+     
 ]

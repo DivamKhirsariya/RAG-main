@@ -1,5 +1,3 @@
-# src/pdf_loader.py
-
 from pathlib import Path
 from typing import List
 from langchain_core.documents import Document
@@ -29,7 +27,7 @@ def load_pdf_file(pdf_path: Path) -> List[Document]:
         text = str(el).strip()
 
         if el.category == "Table":
-            text = text.replace("\n", " ")  # ✅ FIX
+            text = text.replace("\n", " ")
 
         if text:
             documents.append(

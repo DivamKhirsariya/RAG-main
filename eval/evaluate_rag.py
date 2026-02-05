@@ -1,12 +1,24 @@
 # eval/evaluate_rag.py
 
+from pathlib import Path
 from rouge_score import rouge_scorer
 from src.search import RAGSearch
 from eval.evaluation_data import EVAL_DATA
 
+# Project root (eval/ -> parent -> project root)
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
-def recall_at_k(retrieved_sources, relevant_sources):
-    return int(bool(set(retrieved_sources) & set(relevant_sources)))
+
+def _normalize_path(p: str) -> Path:
+    """Resolve to absolute path for comparison."""
+    return Path(p).resolve()
+
+
+def recall_at_k(retrieved_sources, relevant_sources, project_root: Path):
+    """Compare sources using resolved paths so relative and absolute paths match."""
+    retrieved = {_normalize_path(s) for s in retrieved_sources if s}
+    relevant = {(project_root / s).resolve() for s in relevant_sources}
+    return int(bool(retrieved & relevant))
 
 
 def evaluate_rag(top_k=5):
@@ -28,7 +40,7 @@ def evaluate_rag(top_k=5):
         results = rag.vectorstore.query(question, top_k=top_k)
         retrieved_sources = [r["metadata"].get("source") for r in results]
 
-        recall = recall_at_k(retrieved_sources, relevant_sources)
+        recall = recall_at_k(retrieved_sources, relevant_sources, PROJECT_ROOT)
         recall_scores.append(recall)
 
         if recall == 1:

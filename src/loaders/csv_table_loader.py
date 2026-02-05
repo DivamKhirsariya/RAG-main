@@ -11,10 +11,10 @@ def load_csv_as_table(csv_path: Path, rows_per_chunk: int = 100) -> List[Documen
     columns = list(df.columns)
 
     for start in range(0, len(df), rows_per_chunk):
-        chunk_df = df.iloc[start:start + rows_per_chunk]# [0:100], [100:200], etc.
+        chunk_df = df.iloc[start:start + rows_per_chunk]
 
         rows_text = []
-        for _, row in chunk_df.iterrows():#_ ignores row index, row contains column-value mapping
+        for _, row in chunk_df.iterrows():
             row_text = ", ".join(
                 f"{col}: {row[col]}" for col in columns
             )
